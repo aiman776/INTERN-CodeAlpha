@@ -1,0 +1,216 @@
+/* -----------------------------
+   ROOT THEME COLORS & FONTS
+------------------------------ */
+:root {
+  --primary-bg: #3C0D0D;      /* Deep maroon */
+  --secondary-bg: #F8EBDD;    /* Creamy beige */
+  --accent: #FFC107;          /* Golden yellow */
+  --accent-dark: #E0A800;     /* Hover gold */
+  --text-dark: #2B2B2B;       /* Body text */
+  --text-light: #FFFFFF;      /* Headings */
+  --card-bg: #FFFFFF;         /* White card */
+  --shadow: rgba(0,0,0,0.15);
+  
+  --heading-font: "Playfair Display", serif;
+  --body-font: "Poppins", sans-serif;
+}
+
+/* -----------------------------
+   PROFILE PAGE CONTAINER
+------------------------------ */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  /* background-color: var(--primary-bg); Deep maroon */
+ 
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('/images/banner2.png') no-repeat center center/cover;
+  background-size: cover;
+  background-blend-mode: multiply;
+  font-family: var(--body-font);
+}
+
+/* -----------------------------
+   PROFILE CARD
+------------------------------ */
+.profile-card {
+  background: var(--secondary-bg); /* Creamy beige */
+  padding: 40px;
+  width: 380px;
+  border-radius: 22px;
+  box-shadow: 0 6px 20px var(--shadow);
+  text-align: center;
+  border: 3px solid #8B5A3C; /* rustic outline */
+  transition: 0.3s ease-in-out;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* -----------------------------
+   PROFILE IMAGE
+------------------------------ */
+.profile-pic {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 15px 0;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* -----------------------------
+   PROFILE TEXT
+------------------------------ */
+.profile-card h2 {
+  font-family: var(--heading-font);
+  font-size: 1.7rem;
+  color: var(--primary-bg);
+  margin-bottom: 5px;
+}
+
+.profile-card p {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+/* -----------------------------
+   BUTTONS
+------------------------------ */
+.logout-btn,
+.go-back-btn {
+  margin: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: 0.25s ease-in-out;
+}
+
+/* Both buttons follow theme accent */
+.logout-btn,
+.go-back-btn {
+  background-color: var(--accent);
+  color: var(--primary-bg);
+}
+
+/* Hover Effect */
+.logout-btn:hover,
+.go-back-btn:hover {
+  background-color: var(--accent-dark);
+  transform: scale(1.05);
+}
+
+/* -----------------------------
+   SPECIAL LOGOUT BUTTON STYLE
+------------------------------ */
+.logout-btn {
+  border: 2px solid var(--primary-bg);
+}
+
+/* -----------------------------
+   LINK STYLE (if any)
+------------------------------ */
+.profile-card a {
+  color: var(--primary-bg);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.profile-card a:hover {
+  text-decoration: underline;
+}
+
+/* ===========================================
+   📱 RESPONSIVE DESIGN — FULLY OPTIMIZED
+=========================================== */
+
+/* Tablets & Small Screens (≤ 1024px) */
+@media (max-width: 1024px) {
+  .profile-container {
+    padding: 40px 20px;
+    background-position: center top;
+  }
+
+  .profile-card {
+    width: 420px;
+    padding: 35px;
+  }
+
+  .profile-card h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile Landscape & Large Phones (≤ 768px) */
+@media (max-width: 768px) {
+
+  .profile-container {
+    flex-direction: column;
+    height: auto;
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .profile-card {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+  }
+
+  .profile-pic {
+    width: 95px;
+    height: 95px;
+  }
+
+  .logout-btn,
+  .go-back-btn {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+}
+
+/* Small Phones (≤ 480px) */
+@media (max-width: 480px) {
+
+  .profile-container {
+    padding: 60px 15px;
+    background-size: cover;
+  }
+
+  .profile-card {
+    width: 100%;
+    padding: 25px;
+    border-radius: 18px;
+  }
+
+  .profile-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .profile-card p {
+    font-size: 0.85rem;
+  }
+
+  .profile-pic {
+    width: 85px;
+    height: 85px;
+  }
+
+  .logout-btn,
+  .go-back-btn {
+    padding: 12px 0;
+    font-size: 0.9rem;
+  }
+}

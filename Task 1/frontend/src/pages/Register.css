@@ -1,0 +1,312 @@
+/* ========================================
+      Register Page - Warm & Rustic Modern Theme
+======================================== */
+
+:root {
+  --maroon: #3C0D0D;
+  --beige: #F8EBDD;
+  --gold: #FFC107;
+  --gold-dark: #E0A800;
+  --text-dark: #2B2B2B;
+  --text-light: #ffffff;
+
+  --heading-font: "Playfair Display", serif;
+  --body-font: "Poppins", sans-serif;
+}
+
+/* Full Background */
+.Register-page {
+  min-height: 100vh;
+  background: linear-gradient(
+      rgba(60, 13, 13, 0.42)
+    ),
+    url("/images/banner1.png") no-repeat center/cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  font-family: var(--body-font);
+}
+
+/* Glassmorphic Register Box */
+.reg-container {
+  width: 380px;
+  padding: 40px 35px;
+
+  background: rgba(248, 235, 221, 0.20);
+  border-radius: 18px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.25),
+              0 10px 30px rgba(0, 0, 0, 0.55);
+
+  animation: fadeSlide 0.7s ease-out;
+  text-align: center;
+}
+
+/* Heading */
+.main-heading-reg {
+  font-family: var(--heading-font);
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 20px;
+
+  color: var(--beige);
+  text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+}
+
+/* Input Group */
+.registration-form form div {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Inputs */
+.registration-form input {
+  width: 100%;
+  padding: 12px 5px;
+  background: transparent !important;
+  background-color: transparent !important;
+  color-scheme: light !important;
+
+  border: none;
+  border-bottom: 2px solid var(--gold);
+
+  font-size: 16px;
+  color: var(--beige);
+  outline: none;
+
+  transition: 0.3s ease;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--beige) !important;
+  background: transparent !important;
+}
+
+/* Input glow */
+.registration-form input:focus {
+  border-bottom-color: var(--gold-dark);
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.4);
+}
+
+/* Floating Labels */
+.registration-form label {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+
+  font-size: 15px;
+  color: var(--beige);
+  opacity: 0.8;
+
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.registration-form input:focus + label,
+.registration-form input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 13px;
+
+  color: var(--gold);
+  opacity: 1;
+}
+
+/* Submit Button */
+.btn-submit-reg {
+  width: 100%;
+  padding: 14px;
+
+  background: var(--gold);
+  color: var(--maroon);
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+  transition: 0.3s ease;
+}
+
+.btn-submit-reg:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 193, 7, 0.55);
+}
+
+/* Login Link */
+.login-link {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--beige);
+}
+
+.login-link a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Back Home Button */
+.back-home-reg {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+}
+
+.home-reg {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.75);
+
+  color: var(--maroon);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+.home-reg:hover {
+  background: var(--gold);
+  color: var(--maroon);
+}
+
+/* Animation */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   FINAL FIX: FORCE TRANSPARENT INPUT BG
+======================================== */
+
+.registration-form input,
+.registration-form input:focus,
+.registration-form input:active,
+.registration-form input:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: none !important;
+  color: var(--beige) !important;
+}
+
+/* Chrome autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: var(--beige) !important;
+  caret-color: var(--beige) !important;
+  transition: background-color 9999s ease-in-out 0s !important;
+  background: transparent !important;
+}
+
+/* Remove clear button in Edge */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
+}
+
+
+/* =====================================================
+      REGISTER — SAME RESPONSIVENESS AS LOGIN
+===================================================== */
+
+/* Phones (max-width: 480px) */
+@media (max-width: 480px) {
+
+  .reg-container {
+    width: 360px !important;     /* same as login */
+    padding: 30px 25px !important;
+    /* margin: 0 auto !important; */
+    margin-top: 40px;
+
+  }
+
+  .registration-form h1,
+  .main-heading-reg {
+    font-size: 26px !important;  /* same heading size as login */
+    margin-bottom: 12px !important;
+  }
+
+  .registration-form input {
+    padding: 10px !important;    /* same height as login inputs */
+    font-size: 16px !important;
+  }
+
+  .registration-form label {
+    font-size: 14px !important;
+  }
+
+  .registration-form form div {
+    margin-bottom: 22px !important;
+  }
+
+  .btn-submit-reg {
+    padding: 10px !important;    /* same button height as login */
+    font-size: 16px !important;
+  }
+
+  .login-link {
+    margin-top: 10px !important;
+  }
+
+  /* Back Home Button (copied from login) */
+  .back-home-reg {
+    top: 10px !important;
+    left: 10px !important;
+    transform: scale(0.9);
+  }
+
+  .home-reg {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+
+  .reg-container {
+    width: 350px !important;      /* similar to login layout */
+    padding: 28px 25px !important;
+  }
+
+  .registration-form form div {
+    margin-bottom: 22px !important;
+  }
+
+  /* Back button same as login tablet view */
+  .back-home-reg {
+    top: 15px !important;
+    left: 18px !important;
+  }
+
+  .home-reg {
+    padding: 7px 14px !important;
+    font-size: 14px !important;
+  }
+}

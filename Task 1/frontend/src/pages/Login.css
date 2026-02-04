@@ -1,0 +1,230 @@
+/* ========================================
+      Login Page - Warm & Rustic Modern Theme
+======================================== */
+
+:root {
+  --maroon: #3C0D0D;
+  --beige: #F8EBDD;
+  --gold: #FFC107;
+  --gold-dark: #E0A800;
+  --text-dark: #2B2B2B;
+  --text-light: #ffffff;
+
+  --heading-font: "Playfair Display", serif;
+  --body-font: "Poppins", sans-serif;
+}
+
+/* Page Background */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(
+      rgba(60, 13, 13, 0.42)
+    ),
+    url('/images/banner1.png') no-repeat center/cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  font-family: var(--body-font);
+}
+
+/* Glass Card */
+.login-containers {
+  width: 380px;
+  max-width: 95%;
+  padding: 45px 35px;
+  border-radius: 18px;
+
+  background: rgba(248, 235, 221, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.25),
+              0 10px 30px rgba(0, 0, 0, 0.55);
+
+  animation: fadeSlide 0.7s ease-out;
+
+  text-align: center;
+}
+
+/* Title */
+.login-form h1 {
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--beige);
+
+  margin-bottom: 25px;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Input Group */
+.login-form form div {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+/* Inputs */
+.login-form input {
+  width: 100%;
+  padding: 12px 5px;
+  border: none;
+  border-bottom: 2px solid var(--gold);
+
+  background: transparent;
+  color: var(--beige);
+
+  font-size: 16px;
+  font-family: var(--body-font);
+  outline: none;
+
+  transition: 0.3s ease;
+}
+
+/* Input Glow */
+.login-form input:focus {
+  border-bottom-color: var(--gold-dark);
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.4);
+}
+
+/* Floating Label */
+.login-form label {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  font-size: 15px;
+  color: var(--beige);
+  opacity: 0.8;
+
+  transition: 0.3s ease;
+}
+
+.login-form input:focus + label,
+.login-form input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 13px;
+  color: var(--gold);
+  opacity: 1;
+}
+
+/* Submit Button */
+.btn-submit-login {
+  width: 100%;
+  padding: 14px;
+  background: var(--gold);
+  color: var(--maroon);
+
+  font-weight: 700;
+  font-size: 17px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-submit-login:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 193, 7, 0.55);
+}
+
+/* Register Link */
+.register-link {
+  margin-top: 18px;
+  color: var(--beige);
+  font-size: 14px;
+}
+
+.register-link a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Back Home Button */
+.back-home {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+}
+
+.home {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--maroon);
+  border-radius: 8px;
+
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.home:hover {
+  background: var(--gold);
+  color: var(--maroon);
+}
+
+/* Animation */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+      RESPONSIVE FIXES (Same as Register)
+======================================== */
+
+/* Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .login-containers {
+    /* width: 90%; */
+    padding: 30px 25px;
+    width: 360px !important;      /* Almost same width (slightly reduced) */
+    margin: 0 auto;
+  }
+
+  .login-form h1 {
+    font-size: 26px;
+  }
+
+  .back-home {
+    top: 10px !important;
+    left: 10px !important;
+    transform: scale(0.9);
+  }
+
+  .home {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .back-home {
+    top: 15px !important;
+    left: 18px !important;
+  }
+
+  .home {
+    padding: 7px 14px !important;
+    font-size: 14px !important;
+  }
+}
